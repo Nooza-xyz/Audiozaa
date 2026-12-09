@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audiozaa — Panduan Audio Portabel</title>
+  <!-- Font: Inter (bersih & minimalis) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Strip info atas (referensi: csi-zone.id) -->
+  <div class="topbar">Panduan audio portabel tanpa sponsor merk</div>
+
+  <!-- Header: logo, menu, pencarian -->
+  <header class="navbar">
+    <div class="wrap nav-row">
+      <a href="#/beranda" class="logo" data-link><i class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></i>Audiozaa<span>.</span></a>
+      <nav class="nav-menu">
+        <a href="#/beranda" class="nav-link active" data-link>Beranda</a>
+        <a href="#/output-device" class="nav-link" data-link>Output Device</a>
+        <a href="#/kabel-audio" class="nav-link" data-link>Kabel</a>
+        <a href="#/konektor" class="nav-link" data-link>Konektor</a>
+        <a href="#/eartips" class="nav-link" data-link>Eartips</a>
+        <a href="#/device-lainnya" class="nav-link" data-link>Device Lainnya</a>
+        <a href="#/video" class="nav-link" data-link>Video Panduan</a>
+      </nav>
+      <div class="search-box">
+        <input type="text" id="globalSearch" placeholder="Cari: In Ear, Jack 4.4, Foam, DAC…">
+        <button id="clearSearch" class="btn-clear hidden" aria-label="Hapus">&times;</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="appContent">
+
+    <!-- ===== BERANDA ===== -->
+    <section class="page-view" id="page-beranda">
+      <!-- Hero: teks kiri, simulator tonal kanan -->
+      <div class="wrap hero">
+        <!-- Hiasan lingkaran gelombang suara (dekoratif) -->
+        <div class="hero-rings" aria-hidden="true"></div>
+        <div class="hero-left">
+          <span class="eyebrow"><span class="eq"><i></i><i></i><i></i><i></i><i></i></span>Ensiklopedia audio</span>
+          <h1>Suara punya cerita.<br>Kenali instrumennya.</h1>
+          <p class="lead">Dari transduser, kabel, konektor, hingga eartips: panduan singkat untuk memilih dan merawat perangkat audio portabelmu.</p>
+          <div class="hero-actions">
+            <a href="#/output-device" class="btn btn-solid" data-link>Jelajahi Panduan</a>
+            <a href="#/video" class="btn btn-line" data-link>Tonton Video</a>
+          </div>
+
+          <!-- Alur rantai suara (klik tiap node) -->
+          <div class="chain">
+            <div class="chain-nodes">
+              <button class="node-btn active" data-node="source">File</button><span>→</span>
+              <button class="node-btn" data-node="dac">DAC</button><span>→</span>
+              <button class="node-btn" data-node="amp">AMP</button><span>→</span>
+              <button class="node-btn" data-node="cable">Kabel</button><span>→</span>
+              <button class="node-btn" data-node="transducer">Driver</button>
+            </div>
+            <p id="chainNodeExplain" class="muted">Format file tanpa kompresi (FLAC/WAV/DSD) menyimpan bit-depth dan spektrum dinamika yang utuh.</p>
+          </div>
+        </div>
+
+        <!-- Simulator karakter suara -->
+        <aside class="tonal-card">
+          <span class="eyebrow">Simulator karakter suara</span>
+          <div class="tonal-chip-group" id="tonalChipGroup">
+            <button class="tonal-chip active" data-sig="harman">Balanced</button>
+            <button class="tonal-chip" data-sig="warm">Warm</button>
+            <button class="tonal-chip" data-sig="vshape">V-Shaped</button>
+            <button class="tonal-chip" data-sig="bright">Bright</button>
+            <button class="tonal-chip" data-sig="basshead">Bass</button>
+          </div>
+          <div class="curve-display" id="curveDisplay">
+            <div class="freq-col"><span class="freq-bar"></span><small>Sub</small></div>
+            <div class="freq-col"><span class="freq-bar"></span><small>Bass</small></div>
+            <div class="freq-col"><span class="freq-bar"></span><small>Mids</small></div>
+            <div class="freq-col"><span class="freq-bar"></span><small>High</small></div>
+            <div class="freq-col"><span class="freq-bar"></span><small>Air</small></div>
+          </div>
+          <h3 id="tonalName">Harman Target / Balanced Sound</h3>
+          <p id="tonalDesc" class="muted"></p>
+          <div class="adv-cta">
+            <button type="button" class="btn-adv" id="openAdvSim" aria-haspopup="dialog">Simulator Karakter Suara Lanjutan <span aria-hidden="true">→</span></button>
+            <p class="muted">Jawab beberapa pertanyaan, lalu temukan karakter suara yang cocok untukmu.</p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Video panduan (3 video) -->
+      <div class="wrap block">
+        <div class="block-head"><h2>Video Panduan</h2><a href="#/video" data-link>Lihat semua</a></div>
+        <div class="video-grid" id="grid-video-beranda"></div>
+      </div>
+
+      <!-- Kartu pilihan -->
+      <div class="wrap block">
+        <div class="block-head"><h2>Pilihan Utama</h2><a href="#/output-device" data-link>Lihat semua</a></div>
+        <div class="cards-grid cols-3" id="grid-beranda-featured"></div>
+      </div>
+
+      <!-- Prinsip rantai suara -->
+      <div class="wrap block">
+        <div class="block-head"><h2>Prinsip Rantai Suara</h2></div>
+        <div class="guide-grid">
+          <div class="guide-card"><b>01</b><h3>Decoding &amp; Daya Bersih</h3><p>DAC mengubah bit digital menjadi sinyal analog, lalu AMP memperkuatnya secara stabil.</p></div>
+          <div class="guide-card"><b>02</b><h3>Konduksi Rendah Resistansi</h3><p>Kabel OFC atau SPC menyalurkan sinyal tanpa distorsi fase dan crosstalk.</p></div>
+          <div class="guide-card"><b>03</b><h3>Kekedapan Akustik</h3><p>Eartips yang rapat mengunci tekanan driver; tanpa seal, bass akan hilang.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== OUTPUT DEVICE ===== -->
+    <section class="page-view hidden" id="page-output-device">
+      <div class="wrap page-head"><span class="eyebrow">Kategori 01</span><h1>Audio Output Device</h1><p class="muted">Transduser pengubah sinyal listrik menjadi getaran suara.</p></div>
+      <div class="wrap"><div class="cards-grid" id="grid-output-device"></div></div>
+    </section>
+
+    <!-- ===== KABEL ===== -->
+    <section class="page-view hidden" id="page-kabel-audio">
+      <div class="wrap page-head"><span class="eyebrow">Kategori 02-A</span><h1>Kabel Audio</h1><p class="muted">Material konduktor dan karakter suaranya.</p></div>
+      <div class="wrap"><div class="cards-grid" id="grid-cable-material"></div></div>
+    </section>
+
+    <!-- ===== KONEKTOR ===== -->
+    <section class="page-view hidden" id="page-konektor">
+      <div class="wrap page-head"><span class="eyebrow">Kategori 02-B</span><h1>Konektor Audio</h1><p class="muted">Jenis jack analog dan kegunaannya.</p></div>
+      <div class="wrap"><div class="cards-grid" id="grid-cable-connectors"></div></div>
+    </section>
+
+    <!-- ===== EARTIPS ===== -->
+    <section class="page-view hidden" id="page-eartips">
+      <div class="wrap page-head"><span class="eyebrow">Kategori 03</span><h1>Eartips</h1><p class="muted">Tipe lubang dan bahan untuk isolasi akustik.</p></div>
+      <div class="wrap block"><div class="block-head"><h2>Tipe Lubang (Bore)</h2></div><div class="cards-grid cols-3" id="grid-eartips-bore"></div></div>
+      <div class="wrap block"><div class="block-head"><h2>Tipe Bahan</h2></div><div class="cards-grid" id="grid-eartips-material"></div></div>
+    </section>
+
+    <!-- ===== DEVICE LAINNYA ===== -->
+    <section class="page-view hidden" id="page-device-lainnya">
+      <div class="wrap page-head"><span class="eyebrow">Kategori 04</span><h1>Device Lainnya</h1><p class="muted">DAC, amplifier, receiver, DAP, dan mikrofon.</p></div>
+      <div class="wrap"><div class="cards-grid" id="grid-other-devices"></div></div>
+    </section>
+
+    <!-- ===== VIDEO PANDUAN ===== -->
+    <section class="page-view hidden" id="page-video">
+      <div class="wrap page-head"><span class="eyebrow">Video</span><h1>Video Panduan</h1><p class="muted">Tiga panduan singkat perawatan dan pemasangan.</p></div>
+      <div class="wrap"><div class="video-grid" id="grid-video-page"></div></div>
+    </section>
+
+    <!-- ===== HASIL PENCARIAN ===== -->
+    <section class="page-view hidden" id="page-search-results">
+      <div class="wrap page-head"><span class="eyebrow">Hasil pencarian</span><h1>“<span id="searchQueryLabel"></span>”</h1></div>
+      <div class="wrap"><div class="cards-grid" id="grid-search-results"></div></div>
+    </section>
+
+  </main>
+
+  <!-- Modal detail perangkat -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Tutup"><span aria-hidden="true">&times;</span></button>
+      <div class="modal-layout">
+        <div class="modal-visual">
+          <img id="modalImage" src="" alt="">
+        </div>
+        <div class="modal-details">
+          <div class="modal-meta"><span id="modalCategory">KATEGORI</span><span id="modalSubtype">SUBTIPE</span></div>
+          <h2 id="modalTitle">Nama Perangkat</h2>
+          <p id="modalDesc" class="muted"></p>
+          <div class="spec-grid">
+            <div><small id="modalLabel1"></small><p id="modalSpec1"></p></div>
+            <div><small id="modalLabel2"></small><p id="modalSpec2"></p></div>
+            <div><small id="modalLabel3"></small><p id="modalSpec3"></p></div>
+            <div><small id="modalLabel4"></small><p id="modalSpec4"></p></div>
+          </div>
+          <div class="insight"><small>Tips</small><p id="modalInsight"></p></div>
+          <span id="modalCategoryBadge" class="hidden"></span><span id="modalAccentText" class="hidden"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Simulator Karakter Suara Lanjutan -->
+  <div class="modal-backdrop" id="advBackdrop">
+    <div class="modal-box adv-box" role="dialog" aria-modal="true" aria-labelledby="advTitle">
+      <button class="modal-close-btn" id="advClose" aria-label="Tutup"><span aria-hidden="true">&times;</span></button>
+      <div id="advFormView">
+        <div class="adv-head">
+          <span class="eyebrow">Simulator lanjutan</span>
+          <h2 id="advTitle">Simulator Karakter Suara Lanjutan</h2>
+          <p class="muted">Pilih karakter suara yang kamu suka di tiap bagian, lalu tekan <b>Cari Karakter Suara</b>.</p>
+        </div>
+        <form id="advForm" novalidate>
+          <div class="adv-grid" id="advGrid"></div>
+          <div class="adv-foot">
+            <span class="adv-progress" id="advProgress" aria-live="polite">0/7 terisi</span>
+            <p class="adv-msg hidden" id="advMsg" role="alert"></p>
+            <div class="adv-foot-actions">
+              <button type="button" class="btn btn-line" id="advReset">Reset</button>
+              <button type="submit" class="btn btn-solid">Cari Karakter Suara</button>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div id="advResultView" class="hidden"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="wrap foot-row"><span class="logo">Audiozaa<span>.</span></span><p>&copy; 2026 Audiozaa Media. Panduan mandiri audio portabel.</p></div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
